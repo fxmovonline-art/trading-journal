@@ -1,4 +1,15 @@
 import Link from 'next/link';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: "Sign Up",
+  description: "Create a new Trading Journal account to start tracking your trades and monitoring your trading performance.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 export default function Page() {
     return (
         <div className="min-h-screen bg-[#020617] px-4 py-8 text-white flex items-center justify-center">
