@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  balance   Float    @default(0)
+  trades    Trade[]
+  createdAt DateTime @default(now())
+}
+
+model Trade {
+  id        Int      @id @default(autoincrement())
+  pair      String
+  type      String   // "Buy" or "Sell"
+  entryPrice Float
+  exitPrice Float?
+  quantity  Float?
+  profit    Float?
+  status    String   @default("Open") // "Open", "Closed", "Win", "Loss"
+  notes     String?
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
